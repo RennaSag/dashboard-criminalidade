@@ -1,3 +1,7 @@
+// Os scripts Python (limpar_numero) leem os valores de investimento sem o ponto decimal,
+// o que os deixa 100x maiores nas tabelas de resultados. Esta constante desfaz isso na exibição.
+const ESCALA_PY = 100;
+
 // Chart.js defaults
 Chart.defaults.color = '#4a5568';
 Chart.defaults.font.family = "'Lato', sans-serif";
@@ -846,13 +850,13 @@ function renderMlKpis(prevRows, corrRows, eficRows) {
         <div class="kpi-card kpi-invest">
             <div class="kpi-label">Estados em Queda (MVI)</div>
             <div class="kpi-value" style="color:var(--ok)">${emQueda}</div>
-            <div class="kpi-unit">tendência decrescente 2022→2026</div>
+            <div class="kpi-unit">tendência decrescente 2016→2024</div>
             <div class="kpi-bar"><div class="kpi-fill" style="width:${(emQueda/27)*100}%;background:var(--ok)"></div></div>
         </div>
         <div class="kpi-card kpi-danger">
             <div class="kpi-label">Estados em Alta (MVI)</div>
             <div class="kpi-value">${emAlta}</div>
-            <div class="kpi-unit">tendência crescente 2022→2026</div>
+            <div class="kpi-unit">tendência crescente 2016→2024</div>
             <div class="kpi-bar"><div class="kpi-fill" style="width:${(emAlta/27)*100}%"></div></div>
         </div>
         <div class="kpi-card kpi-warning">
@@ -1031,7 +1035,7 @@ function renderCorrelacao(rows) {
             data: {
                 datasets: [{
                     label: 'Estados',
-                    data: rows.map(r => ({ x: r.invest_medio, y: r.mvi_medio, label: r.estado, r: r.pearson_r })),
+                    data: rows.map(r => ({ x: r.invest_medio / ESCALA_PY, y: r.mvi_medio, label: r.estado, r: r.pearson_r })),
                     backgroundColor: rows.map(r => (r.pearson_r < 0 ? C.ok : C.danger) + 'bb'),
                     borderColor:     rows.map(r => r.pearson_r < 0 ? C.ok : C.danger),
                     pointRadius: 7, pointHoverRadius: 10,
@@ -1062,7 +1066,7 @@ function renderCorrelacao(rows) {
                 <td style="color:var(--text-muted);font-size:13px">${r.p_value !== null ? r.p_value.toFixed(4) + ' ' + sig : 'N/A'}</td>
                 <td>${r.forca}</td>
                 <td>${r.direcao}</td>
-                <td>${fmtBRL(r.invest_medio)}</td>
+                <td>${fmtBRL(r.invest_medio / ESCALA_PY)}</td>
                 <td style="color:var(--danger);font-weight:700">${fmtNum(r.mvi_medio)}</td>
             </tr>`;
         }).join('');
@@ -1091,7 +1095,7 @@ function renderEficiencia(rows) {
                 indexAxis: 'y',
                 plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` Score: ${ctx.raw?.toFixed(2)}` } } },
                 scales: {
-                    x: { grid: GRID, title: { display: true, text: 'Redução de MVI por R$ 1 bilhão', color: '#8a96a8' } },
+                    x: { grid: GRID, title: { display: true, text: 'Redução de MVI por R$ 10 milhões', color: '#8a96a8' } },
                     y: { grid: GRID, ticks: { font: { size: 10 } } }
                 },
             }
@@ -1108,7 +1112,7 @@ function renderEficiencia(rows) {
             data: {
                 labels: sorted.map(r => r.estado),
                 datasets: [{
-                    label: 'Variação % MVI (2022→2024)',
+                    label: 'Variação % MVI (2016→2025)',
                     data: sorted.map(r => r.variacao_pct),
                     backgroundColor: sorted.map(r => (r.variacao_pct <= 0 ? C.ok : C.danger) + 'cc'),
                     borderColor:     sorted.map(r => r.variacao_pct <= 0 ? C.ok : C.danger),
@@ -1139,7 +1143,7 @@ function renderEficiencia(rows) {
                 <td>${fmtNum(r.mvi_final)}</td>
                 <td style="font-weight:900;color:${corVar}">${r.variacao_mvi >= 0 ? '+' : ''}${fmtNum(r.variacao_mvi)}</td>
                 <td style="font-weight:900;color:${corVar}">${r.variacao_pct >= 0 ? '+' : ''}${r.variacao_pct.toFixed(1)}%</td>
-                <td>R$ ${r.invest_medio_bi.toFixed(3)} B</td>
+                <td>${fmtBRL(r.invest_medio_bi * 1e9 / ESCALA_PY)}</td>
                 <td style="font-weight:900;color:${corScor}">${r.score_eficiencia >= 0 ? '+' : ''}${r.score_eficiencia.toFixed(2)}</td>
             </tr>`;
         }).join('');
@@ -1176,7 +1180,7 @@ function renderClustersTaxa() {
                         ">Cluster ${r.cluster_id}</span></td>
                         <td style="font-size:13px;color:var(--text-dim)">${r.perfil}</td>
                         <td style="font-family:var(--font-serif);font-weight:700;color:var(--danger)">${fmtNum(r.score_mvi)}</td>
-                        <td style="font-family:var(--font-serif);font-weight:700;color:var(--invest)">${fmtBRL(r.score_investimento)}</td>
+                        <td style="font-family:var(--font-serif);font-weight:700;color:var(--invest)">${fmtBRL(r.score_investimento / ESCALA_PY)}</td>
                     </tr>
                 `).join('');
             }
@@ -1240,7 +1244,7 @@ function renderClustersTaxa() {
                     data: {
                         datasets: [0,1,2,3].map(id => ({
                             label: `Cluster ${id}`,
-                            data: rows.filter(r => r.cluster_id === id).map(r => ({ x: r.score_investimento, y: r.score_mvi, label: r.estado })),
+                            data: rows.filter(r => r.cluster_id === id).map(r => ({ x: r.score_investimento / ESCALA_PY, y: r.score_mvi, label: r.estado })),
                             backgroundColor: CLUSTER_CORES[id] + 'bb',
                             borderColor: CLUSTER_CORES[id],
                             pointRadius: 8, pointHoverRadius: 11,
@@ -1271,7 +1275,7 @@ function renderClustersTaxa() {
                             const grupo = rows.filter(r => r.cluster_id === id);
                             if (!grupo.length) return null;
                             const avgMvi = grupo.reduce((s,r) => s + r.score_mvi, 0) / grupo.length;
-                            const avgInv = grupo.reduce((s,r) => s + r.score_investimento, 0) / grupo.length;
+                            const avgInv = grupo.reduce((s,r) => s + r.score_investimento / ESCALA_PY, 0) / grupo.length;
                             return {
                                 label: `Cluster ${id}`,
                                 data: [avgMvi, avgInv / 1e8],
@@ -1362,7 +1366,7 @@ function renderRegKpis(modelos) {
         <div class="kpi-card kpi-invest">
             <div class="kpi-label">Observações (Painel)</div>
             <div class="kpi-value" style="font-size:28px">${completo.n_obs}</div>
-            <div class="kpi-unit">27 estados × 3 anos</div>
+            <div class="kpi-unit">27 estados × 10 anos</div>
             <div class="kpi-bar"><div class="kpi-fill" style="width:100%"></div></div>
         </div>
     `;
@@ -1457,7 +1461,7 @@ function renderRegCoefChart(coefs, nomeModelo) {
                 },
                 title: {
                     display: true,
-                    text: `${nomeModelo} — variação no MVI por R$ 1 bilhão adicional investido`,
+                    text: `${nomeModelo} — variação no MVI por R$ 10 milhões adicionais investidos`,
                     color: '#4a5568',
                     font: { size: 12, weight: '700' }
                 }
@@ -1466,7 +1470,7 @@ function renderRegCoefChart(coefs, nomeModelo) {
                 x: { grid: GRID },
                 y: {
                     grid: GRID,
-                    title: { display: true, text: 'Δ MVI por R$ 1 bilhão (taxa/100mil hab.)', color: '#8a96a8' }
+                    title: { display: true, text: 'Δ MVI por R$ 10 milhões (taxa/100mil hab.)', color: '#8a96a8' }
                 }
             },
             animation: { duration: 600 },

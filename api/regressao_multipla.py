@@ -52,7 +52,7 @@ def interpretar_coef(nome, coef, pvalue):
         return f'Sem efeito estatisticamente significativo (p={pvalue:.3f})' if pvalue is not None else 'p-value indisponível'
 
     return (
-        f'Aumento de R$ 1 bilhão em {nome} associado a '
+        f'Aumento de R$ 10 milhões em {nome} associado a '
         f'{direcao} de {mag:.2f} mortes por 100 mil hab. (p={pvalue:.3f})'
     )
 

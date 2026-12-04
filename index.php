@@ -239,7 +239,7 @@ $gastos_categorias = json_encode([
                     </div>
                 </div>
                 <div class="kpi-card kpi-invest">
-                    <div class="kpi-label">Investimento Total (2024)</div>
+                    <div class="kpi-label">Investimento Total (2025)</div>
                     <div class="kpi-value">R$ <?= number_format($total_geral / 1e9, 1, ',', '.') ?>B</div>
                     <div class="kpi-unit">bilhões em segurança pública</div>
                     <div class="kpi-bar">
@@ -287,7 +287,7 @@ $gastos_categorias = json_encode([
         <section id="criminalidade" class="section">
             <div class="section-header">
                 <div class="section-tag">CRIMINALIDADE</div>
-                <h2>Evolução dos Indicadores 2022-2024</h2>
+                <h2>Evolução dos Indicadores 2016-2025</h2>
             </div>
 
             <div class="chart-card tall full-width">
@@ -410,7 +410,7 @@ $gastos_categorias = json_encode([
             </table>
         </div>
         <div class="fonte">
-            <strong>Regressão Linear (OLS)</strong> — Projeção da taxa de MVI (por 100 mil hab.) para 2025 e 2026, treinada com os anos 2022–2024 por estado. Coeficiente angular indica variação anual esperada. R² indica o ajuste do modelo aos dados históricos. Fonte dos dados: Fórum Brasileiro de Segurança Pública · IBGE.
+            <strong>Regressão Linear (OLS)</strong> — Projeção da taxa de MVI (por 100 mil hab.) para 2025 e 2026, treinada com os anos 2016–2024 por estado. Coeficiente angular indica variação anual esperada. R² indica o ajuste do modelo aos dados históricos. Fonte dos dados: Fórum Brasileiro de Segurança Pública · IBGE.
         </div>
     </div>
 
@@ -446,7 +446,7 @@ $gastos_categorias = json_encode([
             </table>
         </div>
         <div class="fonte">
-            <strong>Correlação de Pearson</strong> — Mede a associação linear entre o investimento público total em segurança (policiamento + defesa civil + inteligência + demais serviços) e a taxa de MVI por estado, usando os 3 pares de dados anuais (2022, 2023, 2024). r &gt; 0 indica que mais investimento acompanha mais criminalidade (estados estruturalmente mais violentos recebem mais recursos); r &lt; 0 indica associação inversa. Fonte: STN · Fórum Brasileiro de Segurança Pública.
+            <strong>Correlação de Pearson</strong> — Mede a associação linear entre o investimento público total em segurança (policiamento + defesa civil + inteligência + demais serviços) e a taxa de MVI por estado, usando os 10 pares de dados anuais (2016 a 2025). r &gt; 0 indica que mais investimento acompanha mais criminalidade (estados estruturalmente mais violentos recebem mais recursos); r &lt; 0 indica associação inversa. Fonte: STN · Fórum Brasileiro de Segurança Pública.
         </div>
     </div>
 
@@ -454,11 +454,11 @@ $gastos_categorias = json_encode([
     <div id="ml-painel-eficiencia" class="ml-painel" style="display:none;">
         <div class="charts-2col">
             <div class="chart-card">
-                <div class="chart-label">Ranking de Eficiência — Redução de MVI por Bilhão Investido</div>
+                <div class="chart-label">Ranking de Eficiência — Redução de MVI por R$ 10 Milhões Investidos</div>
                 <canvas id="chart-eficiencia-bar" height="300"></canvas>
             </div>
             <div class="chart-card">
-                <div class="chart-label">Variação % do MVI (2022→2024) por Estado</div>
+                <div class="chart-label">Variação % do MVI (2016→2025) por Estado</div>
                 <canvas id="chart-variacao-mvi" height="300"></canvas>
             </div>
         </div>
@@ -483,7 +483,7 @@ $gastos_categorias = json_encode([
             </table>
         </div>
         <div class="fonte">
-            <strong>Score de Eficiência</strong> = (-ΔMVItaxa) ÷ (Investimento médio em R$ bilhões). Quanto maior o score, mais o estado reduziu sua taxa de mortes violentas por real investido. Score negativo indica piora no período. Investimento = soma das 4 categorias (policiamento, defesa civil, inteligência, demais serviços), média 2022–2024. Fonte: STN · Fórum Brasileiro de Segurança Pública.
+            <strong>Score de Eficiência</strong> = (-ΔMVItaxa) ÷ (Investimento médio anual em unidades de R$ 10 milhões). Quanto maior o score, mais o estado reduziu sua taxa de mortes violentas por real investido. Score negativo indica piora no período. Investimento = soma das 4 categorias (policiamento, defesa civil, inteligência, demais serviços), média 2016–2025; ΔMVI entre 2016 e 2025. Fonte: STN · Fórum Brasileiro de Segurança Pública.
         </div>
     </div>
 </section>
@@ -509,7 +509,7 @@ $gastos_categorias = json_encode([
             <div class="charts-2col">
                
                 <div class="chart-card">
-                    <div class="chart-label">Coeficientes — Efeito de cada R$ 1 bilhão investido na Taxa de MVI</div>
+                    <div class="chart-label">Coeficientes — Efeito de cada R$ 10 milhões investidos na Taxa de MVI</div>
                     <canvas id="chart-reg-coef" height="240"></canvas>
                 </div>
                
@@ -560,7 +560,7 @@ $gastos_categorias = json_encode([
             </div>
 
             <div class="fonte">
-                <strong>Regressão Múltipla OLS (Mínimos Quadrados Ordinários)</strong> — Dados em painel com 81 observações (27 estados × 3 anos: 2022, 2023, 2024). Variável dependente: taxa de MVI por 100 mil hab. Variáveis independentes: investimento por categoria em R$ bilhões. R² indica a proporção da variância do MVI explicada pelo modelo. R² ajustado penaliza a inclusão de variáveis desnecessárias. F-statistic testa se o modelo como um todo é significativo. p-value &lt; 0,05 indica que o coeficiente é estatisticamente diferente de zero. Fonte dos dados: Fórum Brasileiro de Segurança Pública · STN.
+                <strong>Regressão Múltipla OLS (Mínimos Quadrados Ordinários)</strong> — Dados em painel com 270 observações (27 estados × 10 anos: 2016 a 2025). Variável dependente: taxa de MVI por 100 mil hab. Variáveis independentes: investimento por categoria em unidades de R$ 10 milhões. R² indica a proporção da variância do MVI explicada pelo modelo. R² ajustado penaliza a inclusão de variáveis desnecessárias. F-statistic testa se o modelo como um todo é significativo. p-value &lt; 0,05 indica que o coeficiente é estatisticamente diferente de zero. Fonte dos dados: Fórum Brasileiro de Segurança Pública · STN.
             </div>
         </section>
 
@@ -658,7 +658,7 @@ $gastos_categorias = json_encode([
                 </table>
             </div>
             <div class="fonte">
-                <strong>Clusterização K-Means (k=4) · Taxas por 100 mil habitantes</strong> — Agrupamento dos 27 estados com base na média 2022–2024 de 5 indicadores de taxa (MVI, Tráfico, Feminicídio, Roubo de Veículos, Roubo de Celulares) + 4 de investimento. Features normalizadas via Z-score. Fonte: Fórum Brasileiro de Segurança Pública · STN.
+                <strong>Clusterização K-Means (k=4) · Taxas por 100 mil habitantes</strong> — Agrupamento dos 27 estados com base na média 2016–2025 de 5 indicadores de taxa (MVI, Tráfico, Feminicídio, Roubo de Veículos, Roubo de Celulares) + 4 de investimento. Features normalizadas via Z-score. Fonte: Fórum Brasileiro de Segurança Pública · STN.
             </div>
         </section>
 

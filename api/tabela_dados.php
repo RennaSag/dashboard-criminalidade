@@ -17,7 +17,7 @@ if (!in_array($tabela, $tabelasPermitidas, true)) {
     exit;
 }
 
-$result = $conn->query("SELECT estado, ano2022, ano2023, ano2024 FROM \"$tabela\" ORDER BY estado ASC");
+$result = $conn->query("SELECT * FROM \"$tabela\" ORDER BY estado ASC");
 $rows = [];
 while ($row = $result->fetch_assoc()) $rows[] = $row;
 

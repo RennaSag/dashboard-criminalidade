@@ -742,13 +742,14 @@ const tabelaBody = document.getElementById('tabela-body');
 const fonteTexto = document.getElementById('fonte-texto');
 
 let ultimosRows = [];
+const ANOS_TABELA = [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
 
 function carregarTabela(tabela) {
     fetch(`api/tabela_dados.php?tabela=${encodeURIComponent(tabela)}`)
         .then(r => r.json())
         .then(json => {
             if (!json.rows || !json.rows.length) {
-                tabelaBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#8a96a8;padding:24px;">Sem dados disponíveis</td></tr>';
+                tabelaBody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:#8a96a8;padding:24px;">Sem dados disponíveis</td></tr>';
                 return;
             }
             ultimosRows = json.rows;
@@ -756,7 +757,7 @@ function carregarTabela(tabela) {
             if (fonteTexto) fonteTexto.innerHTML = FONTES[tabela] || '';
         })
         .catch(() => {
-            tabelaBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#c0392b;padding:24px;">Erro ao carregar dados.</td></tr>';
+            tabelaBody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:#c0392b;padding:24px;">Erro ao carregar dados.</td></tr>';
         });
 }
 
@@ -766,9 +767,7 @@ function filtrarTabela() {
     tabelaBody.innerHTML = filtered.map(r => `
         <tr>
             <td class="estado-cell">${r.estado}</td>
-            <td>${r.ano2022 || '-'}</td>
-            <td>${r.ano2023 || '-'}</td>
-            <td>${r.ano2024 || '-'}</td>
+            ${ANOS_TABELA.map(a => `<td>${r['ano' + a] || '-'}</td>`).join('')}
         </tr>
     `).join('');
 }

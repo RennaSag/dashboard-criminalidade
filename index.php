@@ -597,9 +597,16 @@ $gastos_categorias = json_encode([
                     <thead>
                         <tr>
                             <th>Estado</th>
+                            <th>2016</th>
+                            <th>2017</th>
+                            <th>2018</th>
+                            <th>2019</th>
+                            <th>2020</th>
+                            <th>2021</th>
                             <th>2022</th>
                             <th>2023</th>
                             <th>2024</th>
+                            <th>2025</th>
                         </tr>
                     </thead>
                     <tbody id="tabela-body">
@@ -609,9 +616,9 @@ $gastos_categorias = json_encode([
                         ?>
                             <tr>
                                 <td class="estado-cell"><?= htmlspecialchars($row['estado']) ?></td>
-                                <td><?= $row['ano2022'] ?? '-' ?></td>
-                                <td><?= $row['ano2023'] ?? '-' ?></td>
-                                <td><?= $row['ano2024'] ?? '-' ?></td>
+                                <?php for ($a = 2016; $a <= 2025; $a++): ?>
+                                    <td><?= $row['ano' . $a] ?? '-' ?></td>
+                                <?php endfor; ?>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>
